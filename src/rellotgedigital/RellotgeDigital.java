@@ -25,7 +25,7 @@ public class RellotgeDigital extends JLabel implements Serializable{
     private boolean alarmaActiva = false;
     private int horaAlarma = 0;
     private int minutAlarma = 0;
-    private String mensajeAlarma = "¡ALARMA ACTIVADA!!!";
+    private String misatgeAlarma = "¡ALARMA ACTIVADA!!!";
     
     //EVENTS I TEMPORITZADOR
     private final List<AlarmaListener> listeners = new ArrayList<>();
@@ -51,7 +51,7 @@ public class RellotgeDigital extends JLabel implements Serializable{
         } else{
             setText(ara.format(FORMAT_12H));
         }
-        comprobarAlarma(ara);
+        comprovarAlarma(ara);
     }
     
     private void comprovarAlarma(LocalTime ara){
@@ -111,14 +111,33 @@ public class RellotgeDigital extends JLabel implements Serializable{
         }
     }
 
-    public String getMensajeAlarma() {
-        return mensajeAlarma;
+    public String getMisatgeAlarma() {
+        return misatgeAlarma;
     }
 
-    public void setMensajeAlarma(String mensajeAlarma) {
-        this.mensajeAlarma = mensajeAlarma;
+    public void setMensajeAlarma(String misatge) {
+        this.misatgeAlarma = misatge;
     }
     
+    private synchronized void addAlarmaListener(AlarmaListener listener){
+        if(listener != null && !listeners.contains(listener)) {
+            listeners.add(listener);
+        }
+    }
     
+    public synchronized void removeAlarmaListener(AlarmaListener listener) {
+        listeners.remove(listener);
+    }
+    
+    private void eventAlarma(){
+        AlarmaEvent event = new AlarmaEvent(this, misatgeAlarma, horaAlarma, minutAlarma);
+        List<AlarmaListener> copiaListeners;
+        synchronized (this) {
+            copiaListeners = new ArrayList<>(listeners);
+        }
+        for (AlarmaListener listener : copiaListeners) {
+            listener.saltarAlarma(event);
+        }
+    }
     
 }
