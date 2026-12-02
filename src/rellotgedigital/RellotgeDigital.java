@@ -5,6 +5,7 @@
 package rellotgedigital;
 
 import java.awt.Font;
+import java.beans.Beans;
 import java.io.Serializable;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -23,7 +24,7 @@ public class RellotgeDigital extends JLabel implements Serializable{
     private boolean format24h = true;
     private boolean alarmaActiva = false;
     private int horaAlarma = 0;
-    private int mintAlarma = 0;
+    private int minutAlarma = 0;
     private String mensajeAlarma = "¡ALARMA ACTIVADA!!!";
     
     //EVENTS I TEMPORITZADOR
@@ -52,4 +53,22 @@ public class RellotgeDigital extends JLabel implements Serializable{
         }
         comprobarAlarma(ara);
     }
+    
+    private void comprovarAlarma(LocalTime ara){
+        if(Beans.isDesignTime() || !alarmaActiva){
+            return;
+        }
+        
+        if(ara.getHour() == horaAlarma && ara.getMinute() == minutAlarma){
+            if(!alarmaDisparadaMinutActual){
+                alarmaDisparadaMinutActual = true;
+                eventAlarma();
+            }
+        } else{
+            alarmaDisparadaMinutActual = false;
+        }
+    }
+    
+    
+    
 }
