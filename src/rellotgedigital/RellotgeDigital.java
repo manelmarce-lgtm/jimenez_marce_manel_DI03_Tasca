@@ -19,22 +19,23 @@ import javax.swing.Timer;
  *
  * @author manue
  */
-public class RellotgeDigital extends JLabel implements Serializable{
+public class RellotgeDigital extends JLabel implements Serializable {
+
     //Propietas dels components
     private boolean format24h = true;
     private boolean alarmaActiva = false;
     private int horaAlarma = 0;
     private int minutAlarma = 0;
     private String misatgeAlarma = "¡ALARMA ACTIVADA!!!";
-    
+
     //EVENTS I TEMPORITZADOR
     private final List<AlarmaListener> listeners = new ArrayList<>();
     private final Timer timer;
     private boolean alarmaDisparadaMinutActual = false;
-    
+
     private static final DateTimeFormatter FORMAT_24H = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final DateTimeFormatter FORMAT_12H = DateTimeFormatter.ofPattern("hh:mm:ss a");
-    
+
     public RellotgeDigital() {
         setFont(new Font("SansSerif", Font.BOLD, 28));
         setHorizontalAlignment(SwingConstants.CENTER);
@@ -42,29 +43,28 @@ public class RellotgeDigital extends JLabel implements Serializable{
         timer = new Timer(1000, e -> actualizarHora());
         timer.start();
     }
-    
-    
-    private void actualizarHora(){
+
+    private void actualizarHora() {
         LocalTime ara = LocalTime.now();
-        if(format24h){
+        if (format24h) {
             setText(ara.format(FORMAT_24H));
-        } else{
+        } else {
             setText(ara.format(FORMAT_12H));
         }
         comprovarAlarma(ara);
     }
-    
-    private void comprovarAlarma(LocalTime ara){
-        if(Beans.isDesignTime() || !alarmaActiva){
+
+    private void comprovarAlarma(LocalTime ara) {
+        if (Beans.isDesignTime() || !alarmaActiva) {
             return;
         }
-        
-        if(ara.getHour() == horaAlarma && ara.getMinute() == minutAlarma){
-            if(!alarmaDisparadaMinutActual){
+
+        if (ara.getHour() == horaAlarma && ara.getMinute() == minutAlarma) {
+            if (!alarmaDisparadaMinutActual) {
                 alarmaDisparadaMinutActual = true;
                 eventAlarma();
             }
-        } else{
+        } else {
             alarmaDisparadaMinutActual = false;
         }
     }
@@ -115,21 +115,21 @@ public class RellotgeDigital extends JLabel implements Serializable{
         return misatgeAlarma;
     }
 
-    public void setMensajeAlarma(String misatge) {
+    public void setMisatgeAlarma(String misatge) {
         this.misatgeAlarma = misatge;
     }
-    
-    private synchronized void addAlarmaListener(AlarmaListener listener){
-        if(listener != null && !listeners.contains(listener)) {
+
+    public synchronized void addAlarmaListener(AlarmaListener listener) {
+        if (listener != null && !listeners.contains(listener)) {
             listeners.add(listener);
         }
     }
-    
+
     public synchronized void removeAlarmaListener(AlarmaListener listener) {
         listeners.remove(listener);
     }
-    
-    private void eventAlarma(){
+
+    private void eventAlarma() {
         AlarmaEvent event = new AlarmaEvent(this, misatgeAlarma, horaAlarma, minutAlarma);
         List<AlarmaListener> copiaListeners;
         synchronized (this) {
@@ -139,5 +139,5 @@ public class RellotgeDigital extends JLabel implements Serializable{
             listener.saltarAlarma(event);
         }
     }
-    
+
 }

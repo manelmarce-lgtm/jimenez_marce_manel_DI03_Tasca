@@ -16,7 +16,7 @@ public class AlarmaEvent extends EventObject {
     private final int hora;
     private final int minut;
 
-    public AlarmaEvent(Object source, String missatge, int hira, int minut) {
+    public AlarmaEvent(Object source, String missatge, int hora, int minut) {
         super(source);
         this.missatge = missatge;
         this.hora = hora;
