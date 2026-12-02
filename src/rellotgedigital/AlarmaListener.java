@@ -4,10 +4,13 @@
  */
 package rellotgedigital;
 
+import java.util.EventListener;
+
 /**
  *
  * @author manue
  */
-public class AlarmaListener {
+public interface AlarmaListener extends EventListener {
+    void saltarAlarma(AlarmaEvent evt);
     
 }
