@@ -9,7 +9,7 @@ package provarellotge;
  * @author manue
  */
 public class ProvaRellotge extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProvaRellotge.class.getName());
 
     /**
@@ -17,6 +17,19 @@ public class ProvaRellotge extends javax.swing.JFrame {
      */
     public ProvaRellotge() {
         initComponents();
+        setLocationRelativeTo(null);
+        jSpinnerHora.setModel(new javax.swing.SpinnerNumberModel(java.time.LocalTime.now().getHour(), 0, 23, 1));
+        jSpinnerMinut.setModel(new javax.swing.SpinnerNumberModel(java.time.LocalTime.now().getMinute(), 0, 59, 1));
+
+// Canviar el format de visualització (false = 12h, true = 24h)
+        rellotgeDigital2.setFormat24h(false);
+
+// Programar l'alarma per d'aquí a 1 minut
+        java.time.LocalTime unMinutDespres = java.time.LocalTime.now().plusMinutes(1);
+        rellotgeDigital2.setHoraAlarma(unMinutDespres.getHour());
+        rellotgeDigital2.setMinutAlarma(unMinutDespres.getMinute());
+        rellotgeDigital2.setMisatgeAlarma("¡ALARMA ACTIVADA!!!");
+        rellotgeDigital2.setAlarmaActiva(true);
     }
 
     /**
@@ -28,21 +41,104 @@ public class ProvaRellotge extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        rellotgeDigital2 = new rellotgedigital.RellotgeDigital();
+        jCheckBox1 = new javax.swing.JCheckBox();
+        jSpinnerHora = new javax.swing.JSpinner();
+        jSpinnerMinut = new javax.swing.JSpinner();
+        jLabelMinut = new javax.swing.JLabel();
+        jLabelHora = new javax.swing.JLabel();
+        jTextFieldMissatge = new javax.swing.JTextField();
+        jButtonActivarAlarma = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        rellotgeDigital2.addAlarmaListener(this::rellotgeDigital2SaltarAlarma);
+
+        jCheckBox1.setText("Alternar Format");
+        jCheckBox1.addActionListener(this::jCheckBox1ActionPerformed);
+
+        jLabelMinut.setText("Minut");
+
+        jLabelHora.setText("Hora");
+
+        jTextFieldMissatge.setText("Missatge");
+
+        jButtonActivarAlarma.setText("Activar Alarma");
+        jButtonActivarAlarma.addActionListener(this::jButtonActivarAlarmaActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(142, 142, 142)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(rellotgeDigital2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jCheckBox1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(143, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(87, 87, 87)
+                .addComponent(jLabelHora)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jSpinnerHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabelMinut)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jSpinnerMinut, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, 0)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(jTextFieldMissatge)
+                    .addComponent(jButtonActivarAlarma, javax.swing.GroupLayout.DEFAULT_SIZE, 326, Short.MAX_VALUE))
+                .addGap(35, 35, 35))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(77, 77, 77)
+                .addComponent(rellotgeDigital2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(44, 44, 44)
+                .addComponent(jCheckBox1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jSpinnerHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jSpinnerMinut, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelMinut)
+                    .addComponent(jLabelHora))
+                .addGap(18, 18, 18)
+                .addComponent(jTextFieldMissatge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jButtonActivarAlarma, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void rellotgeDigital2SaltarAlarma(rellotgedigital.AlarmaEvent evt) {//GEN-FIRST:event_rellotgeDigital2SaltarAlarma
+        // TODO add your handling code here:
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                evt.getMissatge() + String.format(" (%02d:%02d)", evt.getHora(), evt.getMinut()),
+                "Alarma",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE
+        );
+    }//GEN-LAST:event_rellotgeDigital2SaltarAlarma
+
+    private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
+        // TODO add your handling code here:
+        rellotgeDigital2.setFormat24h(!jCheckBox1.isSelected());
+    }//GEN-LAST:event_jCheckBox1ActionPerformed
+
+    private void jButtonActivarAlarmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonActivarAlarmaActionPerformed
+        // TODO add your handling code here:
+        rellotgeDigital2.setHoraAlarma((Integer) jSpinnerHora.getValue());
+        rellotgeDigital2.setMinutAlarma((Integer) jSpinnerMinut.getValue());
+        rellotgeDigital2.setMisatgeAlarma(jTextFieldMissatge.getText());
+        rellotgeDigital2.setAlarmaActiva(true);
+        javax.swing.JOptionPane.showMessageDialog(this, "Alarma programada.");
+    }//GEN-LAST:event_jButtonActivarAlarmaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +166,13 @@ public class ProvaRellotge extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButtonActivarAlarma;
+    private javax.swing.JCheckBox jCheckBox1;
+    private javax.swing.JLabel jLabelHora;
+    private javax.swing.JLabel jLabelMinut;
+    private javax.swing.JSpinner jSpinnerHora;
+    private javax.swing.JSpinner jSpinnerMinut;
+    private javax.swing.JTextField jTextFieldMissatge;
+    private rellotgedigital.RellotgeDigital rellotgeDigital2;
     // End of variables declaration//GEN-END:variables
 }
