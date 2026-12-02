@@ -68,6 +68,56 @@ public class RellotgeDigital extends JLabel implements Serializable{
             alarmaDisparadaMinutActual = false;
         }
     }
+
+    public boolean isFormat24h() {
+        return format24h;
+    }
+
+    public void setFormat24h(boolean format24h) {
+        this.format24h = format24h;
+        actualizarHora();
+    }
+
+    public boolean isAlarmaActiva() {
+        return alarmaActiva;
+    }
+
+    public void setAlarmaActiva(boolean alarmaActiva) {
+        this.alarmaActiva = alarmaActiva;
+        if (alarmaActiva) {
+            this.alarmaDisparadaMinutActual = false;
+        }
+    }
+
+    public int getHoraAlarma() {
+        return horaAlarma;
+    }
+
+    public void setHoraAlarma(int horaAlarma) {
+        if (horaAlarma >= 0 && horaAlarma <= 23) {
+            this.horaAlarma = horaAlarma;
+            this.alarmaDisparadaMinutActual = false;
+        }
+    }
+
+    public int getMinutAlarma() {
+        return minutAlarma;
+    }
+
+    public void setMinutAlarma(int minutAlarma) {
+        if (minutAlarma >= 0 && minutAlarma <= 59) {
+            this.minutAlarma = minutAlarma;
+            this.alarmaDisparadaMinutActual = false;
+        }
+    }
+
+    public String getMensajeAlarma() {
+        return mensajeAlarma;
+    }
+
+    public void setMensajeAlarma(String mensajeAlarma) {
+        this.mensajeAlarma = mensajeAlarma;
+    }
     
     
     
